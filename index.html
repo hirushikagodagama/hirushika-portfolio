@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hirushika Godagama — Full-Stack Developer</title>
+<meta name="description" content="Full-stack developer who ships production web apps and fixes the bugs, security gaps and weak spots in AI-built (vibe-coded) apps.">
+<meta property="og:title" content="Hirushika Godagama — Full-Stack Developer">
+<meta property="og:description" content="I ship production web apps — and make vibe-coded apps production-ready.">
+<meta property="og:image" content="assets/hirushika.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0c0e; --bg-2:#111317; --card:#14161b; --line:#23262d; --line-2:#2e323a;
+  --text:#ecedef; --muted:#9a9ea8; --dim:#6b707b;
+  --accent:#c6f36b; --accent-ink:#0b0c0e; --warn:#ff7a59; --ok:#6be3a4;
+  --serif:"Instrument Serif", Georgia, serif;
+  --sans:"Inter", system-ui, -apple-system, Segoe UI, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  --r:18px; --max:1160px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:var(--accent-ink)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.serif{font-family:var(--serif);font-weight:400;font-style:italic}
+section{padding:120px 0;position:relative}
+.label{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.label::before{content:"";width:28px;height:1px;background:var(--accent)}
+h2{font-size:clamp(34px,5vw,56px);line-height:1.04;letter-spacing:-.025em;font-weight:600;max-width:18ch}
+h2 .serif{color:var(--accent)}
+.lede{color:var(--muted);font-size:18px;max-width:58ch;margin-top:20px}
+
+/* grain + glow */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* nav */
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;width:min(calc(100% - 32px),var(--max));
+  display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 20px;border:1px solid var(--line);
+  background:rgba(11,12,14,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px}
+.brand{font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.brand i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.links{display:flex;gap:4px}
+.links a{padding:8px 14px;border-radius:999px;color:var(--muted);font-size:14px;transition:.2s}
+.links a:hover{color:var(--text);background:var(--bg-2)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14.5px;transition:transform .25s var(--ease),background .2s,border-color .2s;border:1px solid transparent;white-space:nowrap}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line-2);color:var(--text)}
+.btn-ghost:hover{border-color:var(--text)}
+.btn svg{width:16px;height:16px;transition:transform .25s var(--ease)}
+.btn:hover svg{transform:translate(2px,-2px)}
+.menu-btn{display:none;background:none;border:1px solid var(--line-2);color:var(--text);border-radius:999px;padding:9px 14px;font:500 14px var(--sans);cursor:pointer}
+
+/* hero */
+.hero{padding:170px 0 100px;min-height:100vh;display:flex;align-items:center;overflow:clip}
+.hero::after{content:"";position:absolute;width:720px;height:720px;right:-200px;top:-120px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(198,243,107,.13),transparent);pointer-events:none;z-index:-1}
+.hero-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:64px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border:1px solid var(--line-2);border-radius:999px;font-size:13.5px;color:var(--muted);margin-bottom:32px}
+.status b{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(107,227,164,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(107,227,164,0)}100%{box-shadow:0 0 0 0 rgba(107,227,164,0)}}
+h1{font-size:clamp(44px,7.2vw,92px);line-height:.98;letter-spacing:-.04em;font-weight:600}
+h1 .serif{color:var(--accent);letter-spacing:-.02em}
+.hero p.sub{font-size:19px;color:var(--muted);max-width:52ch;margin:28px 0 38px}
+.hero p.sub strong{color:var(--text);font-weight:500}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.portrait{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5;background:var(--card)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(.15) contrast(1.05)}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(11,12,14,.85))}
+.portrait .tag{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.portrait .tag strong{display:block;font-size:17px}
+.portrait .tag span{font-size:13px;color:var(--muted)}
+.chip{font-family:var(--mono);font-size:11.5px;padding:6px 10px;border-radius:999px;background:rgba(198,243,107,.12);color:var(--accent);border:1px solid rgba(198,243,107,.3);white-space:nowrap}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid var(--line);padding-top:24px;max-width:560px}
+.hero-stats div+div{border-left:1px solid var(--line);padding-left:20px}
+.hero-stats strong{display:block;font-size:22px;letter-spacing:-.02em}
+.hero-stats span{font-size:13px;color:var(--dim)}
+
+/* marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--bg-2)}
+.track{display:flex;gap:56px;width:max-content;animation:scroll 38s linear infinite}
+.track span{font-family:var(--mono);font-size:14px;color:var(--muted);display:flex;align-items:center;gap:56px;white-space:nowrap}
+.track span::after{content:"✦";color:var(--accent);font-size:11px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* featured case */
+.case{margin-top:56px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(180deg,var(--card),var(--bg-2));overflow:hidden}
+.case-top{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.case-info{padding:48px}
+.case-info h3{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.03em;line-height:1.05;margin:14px 0 16px;font-weight:600}
+.case-info p{color:var(--muted)}
+.case-meta{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin:32px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.case-meta div span{display:block}
+.case-meta div span:last-child{font-size:15px;margin-top:4px}
+.browser{margin:32px 32px 0 0;border:1px solid var(--line-2);border-bottom:none;border-radius:16px 16px 0 0;background:#f6f1ea;overflow:hidden;align-self:end;box-shadow:0 -20px 60px rgba(0,0,0,.35)}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#1a1c21;border-bottom:1px solid var(--line-2)}
+.bar i{width:10px;height:10px;border-radius:50%;background:#3a3e46}
+.bar .url{margin-left:10px;flex:1;background:#0f1013;border-radius:8px;padding:5px 12px;font:12px var(--mono);color:var(--muted)}
+.shop{padding:22px 22px 0;color:#2a211b;font-family:var(--sans)}
+.shop .snav{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#7a6a5c;margin-bottom:22px}
+.shop .snav b{font-family:var(--serif);font-size:18px;color:#2a211b;font-weight:400}
+.shop h4{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1;letter-spacing:-.01em}
+.shop h4 em{color:#a0522d}
+.shop .small{font-size:11.5px;color:#7a6a5c;margin:10px 0 16px}
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.prod{border-radius:10px;aspect-ratio:3/4;position:relative;overflow:hidden}
+.prod::after{content:attr(data-p);position:absolute;left:8px;bottom:8px;background:#fffaf3;border-radius:6px;padding:3px 7px;font:600 10px var(--sans);color:#2a211b}
+.p1{background:radial-gradient(circle at 30% 30%,#fffaf0 0 18%,transparent 19%),radial-gradient(circle at 70% 60%,#fffaf0 0 14%,transparent 15%),#e9dfcf}
+.p2{background:repeating-linear-gradient(135deg,#8c6bb1 0 10px,#a585c9 10px 20px)}
+.p3{background:repeating-linear-gradient(90deg,#e86a5a 0 12px,#f3b24f 12px 24px,#6fb38a 24px 36px,#5a8fd8 36px 48px,#a77bd1 48px 60px)}
+.case-body{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.cb{padding:36px 40px}
+.cb+.cb{border-left:1px solid var(--line)}
+.cb h5{font-size:16px;margin:12px 0 12px;font-weight:600}
+.cb ul{list-style:none;color:var(--muted);font-size:15px;display:grid;gap:8px}
+.cb li{padding-left:18px;position:relative}
+.cb li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:2px;background:var(--accent)}
+
+/* rescue */
+.rescue-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:start;margin-top:56px}
+.terminal{border:1px solid var(--line-2);border-radius:18px;background:#08090b;overflow:hidden;font:13.5px/1.75 var(--mono);position:sticky;top:110px}
+.terminal .bar{background:#101216}
+.term-body{padding:22px 24px;min-height:360px}
+.term-body .c{color:var(--dim)}
+.term-body .bad{color:var(--warn)}
+.term-body .good{color:var(--ok)}
+.term-body .hl{color:var(--accent)}
+.caret{display:inline-block;width:8px;height:16px;background:var(--accent);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.fixes{display:grid;gap:12px}
+.fix{border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;background:var(--card);display:grid;grid-template-columns:44px 1fr;gap:16px;transition:border-color .25s,transform .25s var(--ease)}
+.fix:hover{border-color:var(--line-2);transform:translateX(4px)}
+.fix .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(198,243,107,.08);border:1px solid rgba(198,243,107,.2);color:var(--accent)}
+.fix .ic svg{width:20px;height:20px}
+.fix h4{font-size:17px;font-weight:600;margin-bottom:4px}
+.fix p{color:var(--muted);font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;align-items:center}
+.tools .mono{margin-right:6px}
+.pill{border:1px solid var(--line-2);border-radius:999px;padding:6px 13px;font-size:13.5px;color:var(--muted)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px;counter-reset:s}
+.step{border-top:1px solid var(--line-2);padding-top:24px;counter-increment:s}
+.step::before{content:"0" counter(s);font:500 13px var(--mono);color:var(--accent)}
+.step h4{font-size:20px;margin:14px 0 10px;letter-spacing:-.01em}
+.step p{color:var(--muted);font-size:15px}
+
+/* projects */
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:56px}
+.proj{border:1px solid var(--line);border-radius:22px;padding:32px;background:var(--card);display:flex;flex-direction:column;gap:14px;transition:border-color .25s,transform .3s var(--ease);min-height:270px}
+.proj:hover{border-color:var(--line-2);transform:translateY(-4px)}
+.proj .top{display:flex;justify-content:space-between;align-items:center}
+.proj h3{font-size:24px;letter-spacing:-.02em;font-weight:600}
+.proj p{color:var(--muted);font-size:15.5px;flex:1}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.stack span{font:12px var(--mono);color:var(--text);background:var(--bg-2);border:1px solid var(--line);padding:4px 9px;border-radius:6px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.sk{border:1px solid var(--line);border-radius:20px;padding:28px;background:var(--card)}
+.sk h4{font-size:15px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.sk h4 i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.sk .stack span{font-size:12.5px}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.about-grid p{color:var(--muted);font-size:17px;margin-bottom:18px}
+.about-grid p strong{color:var(--text);font-weight:500}
+.timeline{border-left:1px solid var(--line-2);padding-left:28px;display:grid;gap:34px;margin-top:8px}
+.tl{position:relative}
+.tl::before{content:"";position:absolute;left:-33px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.tl h4{font-size:18px;font-weight:600;margin:6px 0 4px}
+.tl p{color:var(--muted);font-size:15px;margin:0}
+
+/* contact */
+.contact{text-align:center;padding:140px 0}
+.contact h2{margin:0 auto;max-width:16ch;font-size:clamp(40px,7vw,84px)}
+.contact .lede{margin:24px auto 40px}
+.contact .cta-row{justify-content:center}
+.mail{display:inline-block;margin-top:36px;font-family:var(--mono);color:var(--muted);border-bottom:1px dashed var(--line-2);padding-bottom:2px;transition:.2s}
+.mail:hover{color:var(--accent);border-color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a:hover{color:var(--text)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.track,.caret,.status b{animation:none}html{scroll-behavior:auto}}
+
+/* responsive */
+@media (max-width:980px){
+  .hero-grid,.case-top,.rescue-grid,.about-grid{grid-template-columns:1fr}
+  .hero-grid{gap:48px}.portrait{max-width:420px}
+  .browser{margin:0 24px}
+  .case-body{grid-template-columns:1fr}.cb+.cb{border-left:none;border-top:1px solid var(--line)}
+  .steps{grid-template-columns:repeat(2,1fr);row-gap:36px}
+  .skills{grid-template-columns:1fr 1fr}
+  .terminal{position:relative;top:0}
+}
+@media (max-width:760px){
+  section{padding:88px 0}
+  .wrap{padding:0 16px}
+  .links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;background:var(--bg-2);border:1px solid var(--line);border-radius:20px;padding:8px}
+  .links.open{display:flex}
+  .menu-btn{display:block}
+  nav .btn-primary{display:none}
+  .hero{padding:130px 0 70px}
+  .case-info{padding:28px 22px}.cb{padding:28px 22px}
+  .case-meta{grid-template-columns:1fr 1fr}
+  .proj-grid,.skills,.steps{grid-template-columns:1fr}
+  .proj{padding:24px}
+  .hero-stats strong{font-size:18px}
+  .hero-stats div+div{padding-left:12px}
+  .prods{gap:6px}.shop h4{font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Primary">
+  <a href="#top" class="brand"><i></i>Hirushika G.</a>
+  <div class="links" id="links">
+    <a href="#work">Work</a>
+    <a href="#rescue">App rescue</a>
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <a href="#contact" class="btn btn-primary">Start a project</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="status rv"><b></b>Available for freelance &amp; internships · remote</div>
+      <h1 class="rv">I ship web apps<br>that hold up in <span class="serif">production.</span></h1>
+      <p class="sub rv">Full-stack developer and 3rd-year IT undergraduate. I build SaaS products, stores and automations — and I <strong>take vibe-coded apps from "it mostly works" to stable, secure and ready for real users.</strong></p>
+      <div class="cta-row rv">
+        <a href="#work" class="btn btn-primary">See live production work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <a href="#rescue" class="btn btn-ghost">Fix my AI-built app</a>
+      </div>
+      <div class="hero-stats rv">
+        <div><strong>Live</strong><span>production e-commerce</span></div>
+        <div><strong>2024→</strong><span>shipping as independent dev</span></div>
+        <div><strong>Full-stack</strong><span>React · Node · Spring</span></div>
+      </div>
+    </div>
+    <div class="portrait rv">
+      <img src="assets/hirushika.jpg" alt="Portrait of Hirushika Godagama" width="1024" height="1536">
+      <div class="tag">
+        <div><strong>Hirushika Godagama</strong><span>Full-Stack Developer</span></div>
+        <span class="chip">BSc IT · Year 3</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>React</span><span>Next.js</span><span>Node.js</span><span>Express</span><span>Spring Boot</span><span>PostgreSQL</span><span>MongoDB</span><span>Tailwind CSS</span><span>REST APIs</span><span>n8n automation</span><span>JWT auth</span><span>Vercel</span>
+    <span>React</span><span>Next.js</span><span>Node.js</span><span>Express</span><span>Spring Boot</span><span>PostgreSQL</span><span>MongoDB</span><span>Tailwind CSS</span><span>REST APIs</span><span>n8n automation</span><span>JWT auth</span><span>Vercel</span>
+  </div>
+</div>
+
+<!-- FEATURED -->
+<section id="work">
+  <div class="wrap">
+    <div class="label mono rv">Featured production project</div>
+    <h2 class="rv">A real store, taking <span class="serif">real orders.</span></h2>
+    <p class="lede rv">Not a tutorial clone. A live e-commerce platform for a handmade fashion brand, selling internationally with a made-to-order workflow built around how the studio actually works.</p>
+
+    <article class="case rv">
+      <div class="case-top">
+        <div class="case-info">
+          <span class="chip">● Live in production</span>
+          <h3>J.N &amp; Co Creations</h3>
+          <p>Storefront and order system for a studio making handmade crochet cardigans, sweaters and coats. Most pieces are made to order, so the site had to handle waiting times, manual payment checks and custom requests — while still feeling like a premium boutique.</p>
+          <div class="case-meta">
+            <div><span class="mono">Role</span><span>Design &amp; full-stack build</span></div>
+            <div><span class="mono">Stack</span><span>Next.js · React</span></div>
+            <div><span class="mono">Markets</span><span>Multi-currency (AUD / LKR)</span></div>
+            <div><span class="mono">Type</span><span>E-commerce + order ops</span></div>
+          </div>
+          <a href="https://jncocreation.com" target="_blank" rel="noopener" class="btn btn-primary">Visit jncocreation.com
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        </div>
+        <div class="browser" aria-hidden="true">
+          <div class="bar"><i></i><i></i><i></i><div class="url">jncocreation.com</div></div>
+          <div class="shop">
+            <div class="snav"><b>J.N &amp; co</b><span>Shop · Ready stock · Pre-order · About</span><span>AUD ▾ · Cart</span></div>
+            <h4>Made by hand.<br><em>Made to be yours.</em></h4>
+            <div class="small">Made slowly. Worn often. — handmade crochet, one piece at a time</div>
+            <div class="prods">
+              <div class="prod p1" data-p="A$189"></div>
+              <div class="prod p2" data-p="A$189"></div>
+              <div class="prod p3" data-p="A$289"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="cb">
+          <span class="mono">01 — Challenge</span>
+          <h5>Selling things that don't exist yet</h5>
+          <ul>
+            <li>Mix of ready-stock and made-to-order pieces</li>
+            <li>Up to 30-day making time must be clear before payment</li>
+            <li>International buyers paying in their own currency</li>
+          </ul>
+        </div>
+        <div class="cb">
+          <span class="mono">02 — What I built</span>
+          <h5>Shop + order pipeline</h5>
+          <ul>
+            <li>Shop with ready-stock / pre-order filters &amp; collections</li>
+            <li>Pre-order "making list" that starts after payment is confirmed</li>
+            <li>Custom-piece request flow and order tracking page</li>
+            <li>Cart, currency switcher, FAQ &amp; policy pages</li>
+          </ul>
+        </div>
+        <div class="cb">
+          <span class="mono">03 — Outcome</span>
+          <h5>Trust built into the flow</h5>
+          <ul>
+            <li>Buyers see exactly what they're waiting for and why</li>
+            <li>Clear refund promise and tracked delivery shown up front</li>
+            <li>Studio runs its whole order process from one site</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- RESCUE -->
+<section id="rescue" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="label mono rv">Service · Vibe-code rescue</div>
+    <h2 class="rv">Built it with AI? I'll make it <span class="serif">actually work.</span></h2>
+    <p class="lede rv">AI tools get you to a demo fast. Then come the bugs nobody can trace, the exposed keys, the slow pages and the features that break each other. That's where I come in — I read the code the AI wrote, find the weak spots, and fix them properly.</p>
+
+    <div class="rescue-grid">
+      <div class="terminal rv" aria-label="Example audit output">
+        <div class="bar"><i></i><i></i><i></i><div class="url">audit — your-app</div></div>
+        <div class="term-body" id="term"></div>
+      </div>
+      <div>
+        <div class="fixes">
+          <div class="fix rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></div>
+            <div><h4>Bug hunting &amp; root-cause fixes</h4><p>Reproduce, trace and fix crashes, broken flows and "works on my machine" issues — not just patch the symptom.</p></div></div>
+          <div class="fix rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+            <div><h4>Security hardening</h4><p>Leaked API keys, missing auth checks, open database rules, unvalidated input — closed before someone else finds them.</p></div></div>
+          <div class="fix rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+            <div><h4>Performance &amp; database clean-up</h4><p>Slow queries, duplicate requests, oversized bundles and unindexed tables tuned so the app stays fast as users grow.</p></div></div>
+          <div class="fix rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h10M4 17h16"/></svg></div>
+            <div><h4>Refactor into maintainable code</h4><p>Tangled AI-generated files restructured into clear components, APIs and data models you (or the next dev) can build on.</p></div></div>
+          <div class="fix rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+            <div><h4>Deploy &amp; launch-ready</h4><p>Environment config, error handling, payments and integrations checked end-to-end, then shipped to production.</p></div></div>
+        </div>
+        <div class="tools rv"><span class="mono">Apps built with</span>
+          <span class="pill">Cursor</span><span class="pill">Lovable</span><span class="pill">Bolt</span><span class="pill">v0</span><span class="pill">Replit</span><span class="pill">Claude / ChatGPT</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section>
+  <div class="wrap">
+    <div class="label mono rv">How I work</div>
+    <h2 class="rv">Clear steps. <span class="serif">No surprises.</span></h2>
+    <div class="steps">
+      <div class="step rv"><h4>Audit</h4><p>I go through your code, data and deploy setup, then send a plain-English list of what's broken and what's risky.</p></div>
+      <div class="step rv"><h4>Prioritise</h4><p>We agree on what to fix first — the issues that cost you users or money come before the nice-to-haves.</p></div>
+      <div class="step rv"><h4>Fix &amp; build</h4><p>Small, tested changes with regular updates, so you always know where the project stands.</p></div>
+      <div class="step rv"><h4>Ship &amp; hand over</h4><p>Deployed to production with notes on what changed, so you're never locked in to me.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="padding-top:40px">
+  <div class="wrap">
+    <div class="label mono rv">More work</div>
+    <h2 class="rv">Systems, automations <span class="serif">&amp; SaaS.</span></h2>
+    <div class="proj-grid">
+      <article class="proj rv">
+        <div class="top"><span class="mono">Automation</span><span class="chip">n8n · WhatsApp</span></div>
+        <h3>Dental Clinic Automation</h3>
+        <p>Appointment booking and reminder system that messages patients over WhatsApp automatically, cutting manual follow-ups for clinic staff.</p>
+        <div class="stack"><span>n8n</span><span>REST APIs</span><span>WhatsApp API</span><span>Webhooks</span></div>
+      </article>
+      <article class="proj rv">
+        <div class="top"><span class="mono">Platform</span><span class="chip">Admin + CMS</span></div>
+        <h3>Portfolio Platform with Admin</h3>
+        <p>Content-managed portfolio with a secure admin dashboard: JWT login, rich-text editing, image uploads and a REST API behind it.</p>
+        <div class="stack"><span>React</span><span>Express</span><span>MongoDB</span><span>JWT</span><span>Tailwind</span></div>
+      </article>
+      <article class="proj rv">
+        <div class="top"><span class="mono">Full-stack</span><span class="chip">Spring Boot</span></div>
+        <h3>Apartment Sales Management</h3>
+        <p>Full-stack system for managing property listings and customer records, with a structured relational backend.</p>
+        <div class="stack"><span>Spring Boot</span><span>Java</span><span>PostgreSQL</span><span>React</span></div>
+      </article>
+      <article class="proj rv">
+        <div class="top"><span class="mono">Web app</span><span class="chip">MERN</span></div>
+        <h3>Habit Tracker</h3>
+        <p>Track daily habits, build streaks and see progress over time through a clean, fast dashboard.</p>
+        <div class="stack"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div class="label mono rv">Toolkit</div>
+    <h2 class="rv">The stack I <span class="serif">ship with.</span></h2>
+    <div class="skills">
+      <div class="sk rv"><h4><i></i>Frontend</h4><div class="stack"><span>React</span><span>Next.js</span><span>JavaScript</span><span>Tailwind CSS</span><span>HTML5</span><span>CSS3</span></div></div>
+      <div class="sk rv"><h4><i></i>Backend</h4><div class="stack"><span>Node.js</span><span>Express</span><span>Spring Boot</span><span>Java</span><span>REST APIs</span><span>JWT auth</span></div></div>
+      <div class="sk rv"><h4><i></i>Data</h4><div class="stack"><span>PostgreSQL</span><span>MongoDB</span><span>Mongoose</span><span>Schema design</span></div></div>
+      <div class="sk rv"><h4><i></i>Automation</h4><div class="stack"><span>n8n</span><span>Webhooks</span><span>WhatsApp API</span><span>3rd-party integrations</span></div></div>
+      <div class="sk rv"><h4><i></i>AI-assisted dev</h4><div class="stack"><span>Claude Code</span><span>Cursor</span><span>Code review</span><span>Debugging</span></div></div>
+      <div class="sk rv"><h4><i></i>Ship &amp; ops</h4><div class="stack"><span>Git / GitHub</span><span>Vercel</span><span>Env config</span><span>OOP</span><span>Data structures</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="border-top:1px solid var(--line)">
+  <div class="wrap about-grid">
+    <div>
+      <div class="label mono rv">About</div>
+      <h2 class="rv">Student by day. <span class="serif">Shipping</span> by night.</h2>
+    </div>
+    <div>
+      <p class="rv">I'm Hirushika — a 3rd-year <strong>BSc Information Technology</strong> undergraduate who has been building and deploying real products as an independent developer since 2024.</p>
+      <p class="rv">I care about the part after the demo: the edge cases, the security holes, the slow query that only shows up with real data. Working daily with AI coding tools taught me exactly where they cut corners — which is why fixing AI-built apps has become one of the things I'm best at.</p>
+      <p class="rv">I'm open to freelance projects and internship roles with teams building SaaS, e-commerce or automation products.</p>
+      <div class="timeline rv">
+        <div class="tl"><span class="mono">2024 — Present</span><h4>Independent Developer</h4><p>Built and deployed full-stack apps, REST APIs and third-party integrations; improved database performance.</p></div>
+        <div class="tl"><span class="mono">2024 — 2027</span><h4>BSc (Hons) Information Technology</h4><p>Sri Lanka Institute of Information Technology (SLIIT) — currently in Year 3.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="label mono rv" style="justify-content:center">Contact</div>
+    <h2 class="rv">Got an app that needs <span class="serif">finishing?</span></h2>
+    <p class="lede rv">Tell me what you're building or what's broken. I'll reply with an honest take on what it needs — usually within a day.</p>
+    <div class="cta-row rv">
+      <a href="mailto:uhhgodagama@gmail.com?subject=Project%20enquiry" class="btn btn-primary">Email me
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <a href="https://www.linkedin.com/in/hirushikagodagama-3951a4372" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+      <a href="https://github.com/hirushikagodagama" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+    </div>
+    <a class="mail rv" href="mailto:uhhgodagama@gmail.com">uhhgodagama@gmail.com</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Hirushika Godagama</span>
+    <span><a href="#top">Back to top ↑</a></span>
+  </div>
+</footer>
+
+<script>
+// mobile menu
+const mb=document.getElementById('menuBtn'),lk=document.getElementById('links');
+mb.addEventListener('click',()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+lk.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{lk.classList.remove('open');mb.setAttribute('aria-expanded',false)}));
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+
+// typed audit terminal
+const lines=[
+ ['c','$ audit ./your-ai-built-app'],
+ ['','Scanning 148 files…'],
+ ['bad','✗ API key hard-coded in client bundle'],
+ ['bad','✗ /api/orders has no auth check'],
+ ['bad','✗ N+1 query on dashboard (412ms)'],
+ ['bad','✗ Unhandled promise → blank screen on checkout'],
+ ['',''],
+ ['c','$ fix --properly'],
+ ['good','✓ Secrets moved to server env'],
+ ['good','✓ Auth middleware on protected routes'],
+ ['good','✓ Query batched + indexed (38ms)'],
+ ['good','✓ Error boundary + retry on checkout'],
+ ['',''],
+ ['hl','Ready for production.']
+];
+const term=document.getElementById('term');let started=false;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function render(n){term.innerHTML=lines.slice(0,n).map(([c,t])=>`<div class="${c}">${t||'&nbsp;'}</div>`).join('')+'<span class="caret"></span>'}
+if(reduce){render(lines.length)}else{
+  render(0);
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!started){started=true;o.disconnect();let i=0;const t=setInterval(()=>{render(++i);if(i>=lines.length)clearInterval(t)},380)}},{threshold:.4}).observe(term);
+}
+</script>
+</body>
+</html>
