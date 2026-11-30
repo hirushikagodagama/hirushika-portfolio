@@ -138,6 +138,44 @@ h1 .serif{color:var(--accent);letter-spacing:-.02em}
 .tools .mono{margin-right:6px}
 .pill{border:1px solid var(--line-2);border-radius:999px;padding:6px 13px;font-size:13.5px;color:var(--muted)}
 
+/* lovable case study */
+.cs-head{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:end}
+.cs-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.cs-meta div{padding:20px 22px}
+.cs-meta div+div{border-left:1px solid var(--line)}
+.cs-meta strong{display:block;font-size:15px;font-weight:500;margin-top:6px}
+.cs-links{display:flex;gap:10px;flex-wrap:wrap}
+.bugs{display:grid;gap:20px;margin-top:40px}
+.bug{display:grid;grid-template-columns:1fr 1.25fr;border:1px solid var(--line);border-radius:24px;background:var(--card);overflow:hidden}
+.bug-text{padding:36px}
+.bug-text h3{font-size:23px;letter-spacing:-.02em;font-weight:600;margin:12px 0 18px;line-height:1.2}
+.bug-text dl{display:grid;gap:14px}
+.bug-text dt{font:500 11.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
+.bug-text dd{color:var(--muted);font-size:15px;margin-top:3px}
+.bug-text dd code{font:13px var(--mono);color:var(--text);background:var(--bg-2);border:1px solid var(--line);padding:1px 6px;border-radius:5px}
+.bug-text dd.win{color:var(--text)}
+.shot{background:var(--bg-2);border-left:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:14px}
+.tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line-2);border-radius:999px;align-self:flex-start;background:var(--bg)}
+.tabs button{font:500 13px var(--sans);color:var(--muted);background:none;border:0;padding:7px 14px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:.2s}
+.tabs button::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dim)}
+.tabs button[data-k="before"]::before{background:var(--warn)}
+.tabs button[data-k="fix"]::before{background:#7aa7ff}
+.tabs button[data-k="after"]::before{background:var(--ok)}
+.tabs button[aria-selected="true"]{background:var(--line);color:var(--text)}
+.frame{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line-2);background:#fff;flex:1;display:flex;align-items:center}
+.frame a{display:block;width:100%}
+.frame img{width:100%;height:auto;display:block}
+.frame img[hidden]{display:none}
+.cap{font-size:13.5px;color:var(--muted);min-height:2.6em}
+.cap b{font-weight:600}
+.cap .bad{color:var(--warn)}.cap .fixc{color:#7aa7ff}.cap .good{color:var(--ok)}
+.trail{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;margin-top:20px}
+.trail .terminal{position:relative;top:0}
+.trail .term-body{min-height:0}
+.trail figure{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.trail figcaption{padding:14px 18px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line)}
+.note{color:var(--dim);font-size:13.5px;margin-top:18px;max-width:80ch}
+
 /* process */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px;counter-reset:s}
 .step{border-top:1px solid var(--line-2);padding-top:24px;counter-increment:s}
@@ -197,6 +235,8 @@ footer a:hover{color:var(--text)}
   .steps{grid-template-columns:repeat(2,1fr);row-gap:36px}
   .skills{grid-template-columns:1fr 1fr}
   .terminal{position:relative;top:0}
+  .cs-head,.bug,.trail{grid-template-columns:1fr}
+  .shot{border-left:none;border-top:1px solid var(--line)}
 }
 @media (max-width:760px){
   section{padding:88px 0}
@@ -210,6 +250,8 @@ footer a:hover{color:var(--text)}
   .case-meta{grid-template-columns:1fr 1fr}
   .proj-grid,.skills,.steps{grid-template-columns:1fr}
   .proj{padding:24px}
+  .bug-text{padding:26px 22px}.shot{padding:14px}
+  .cs-meta{grid-template-columns:1fr}.cs-meta div+div{border-left:none;border-top:1px solid var(--line)}
   .hero-stats strong{font-size:18px}
   .hero-stats div+div{padding-left:12px}
 }
@@ -222,6 +264,7 @@ footer a:hover{color:var(--text)}
   <div class="links" id="links">
     <a href="#work">Work</a>
     <a href="#rescue">App rescue</a>
+    <a href="#case-lovable">Case study</a>
     <a href="#projects">Projects</a>
     <a href="#about">About</a>
   </div>
@@ -369,6 +412,137 @@ footer a:hover{color:var(--text)}
   </div>
 </section>
 
+<!-- LOVABLE CASE STUDY -->
+<section id="case-lovable">
+  <div class="wrap">
+    <div class="cs-head">
+      <div>
+        <div class="label mono rv">Case study · Lovable app rescue</div>
+        <h2 class="rv">Three bugs that stop AI-built apps from <span class="serif">shipping.</span></h2>
+        <p class="lede rv">I generated a real app in Lovable, then took it to production and fixed what broke on the way: the database refusing every write, users getting logged out on refresh, and a deploy that wouldn't connect or even build. Each fix is its own commit, with a before and after screenshot.</p>
+      </div>
+      <div class="cs-links rv">
+        <a href="https://github.com/hirushikagodagama/lovable-fix-case-study" target="_blank" rel="noopener" class="btn btn-primary">View code on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <a href="https://github.com/hirushikagodagama/lovable-fix-case-study/blob/main/CASE-STUDY.md" target="_blank" rel="noopener" class="btn btn-ghost">Full write-up</a>
+        <a href="https://tasknest-fixit-demo.vercel.app" target="_blank" rel="noopener" class="btn btn-ghost">Live demo</a>
+      </div>
+    </div>
+
+    <div class="cs-meta rv">
+      <div><span class="mono">App</span><strong>TaskNest — Lovable-generated to-do app</strong></div>
+      <div><span class="mono">Stack</span><strong>React · TanStack Start · Supabase · Vercel</strong></div>
+      <div><span class="mono">Result</span><strong>Secure, signed-in, live in production</strong></div>
+    </div>
+
+    <div class="bugs">
+      <!-- Bug 1 -->
+      <article class="bug rv">
+        <div class="bug-text">
+          <span class="chip">01 · Database</span>
+          <h3>"new row violates row-level security policy"</h3>
+          <dl>
+            <div><dt>Symptom</dt><dd>Signed-in users saw an empty list, and adding a task failed.</dd></div>
+            <div><dt>Root cause</dt><dd>Row-level security was on with <b>zero policies</b>, so Postgres denied every read and write. Reads failed silently, so the app looked empty rather than broken.</dd></div>
+            <div><dt>Fix</dt><dd>Four owner-only policies (<code>auth.uid() = user_id</code>) plus an index. RLS stays <b>on</b>; the usual "fix" of turning it off would expose every user's data.</dd></div>
+            <div><dt>Verified</dt><dd class="win">Tasks add, tick and delete. Anonymous API calls still get nothing.</dd></div>
+          </dl>
+        </div>
+        <div class="shot">
+          <div class="tabs" role="tablist" aria-label="Database fix screenshots">
+            <button role="tab" data-k="before" aria-selected="true">Before</button>
+            <button role="tab" data-k="fix" aria-selected="false">Fix</button>
+            <button role="tab" data-k="after" aria-selected="false">After</button>
+          </div>
+          <div class="frame">
+            <a href="assets/tasknest/rls-before.jpg" target="_blank" rel="noopener">
+              <img data-k="before" src="assets/tasknest/rls-before.jpg" width="1200" height="499" loading="lazy" alt="TaskNest showing an empty list and a row-level security error toast" data-cap='<b class="bad">Broken:</b> adding a task fails with a row-level security error.'>
+              <img data-k="fix" src="assets/tasknest/rls-fix.jpg" width="1200" height="499" loading="lazy" alt="Supabase SQL editor with four owner-only RLS policies created" data-cap='<b class="fixc">Fix:</b> owner-only select / insert / update / delete policies in Supabase.' hidden>
+              <img data-k="after" src="assets/tasknest/rls-after.jpg" width="1200" height="499" loading="lazy" alt="TaskNest with two tasks, one ticked complete" data-cap='<b class="good">Fixed:</b> tasks save, tick and delete, and stay private to their owner.' hidden>
+            </a>
+          </div>
+          <p class="cap"></p>
+        </div>
+      </article>
+
+      <!-- Bug 2 -->
+      <article class="bug rv">
+        <div class="bug-text">
+          <span class="chip">02 · Auth</span>
+          <h3>Users logged out on every refresh</h3>
+          <dl>
+            <div><dt>Symptom</dt><dd>Sign-in worked, but refreshing or opening a new tab sent the user back to the login page.</dd></div>
+            <div><dt>Root cause</dt><dd>The Supabase client had <code>persistSession: false</code>, an AI-suggested "fix" for a hydration warning. The session only lived in memory.</dd></div>
+            <div><dt>Fix</dt><dd>Restored session persistence and token auto-refresh; protected routes render client-side so storage is always available.</dd></div>
+            <div><dt>Verified</dt><dd class="win">Cleared storage → signed in → hard refresh → still signed in.</dd></div>
+          </dl>
+        </div>
+        <div class="shot">
+          <div class="tabs" role="tablist" aria-label="Auth fix screenshots">
+            <button role="tab" data-k="before" aria-selected="true">Before</button>
+            <button role="tab" data-k="after" aria-selected="false">After</button>
+          </div>
+          <div class="frame">
+            <a href="assets/tasknest/auth-before.jpg" target="_blank" rel="noopener">
+              <img data-k="before" src="assets/tasknest/auth-before.jpg" width="1200" height="499" loading="lazy" alt="TaskNest login screen shown after refreshing while signed in" data-cap='<b class="bad">Broken:</b> refresh while signed in, and you land back on the login screen.'>
+              <img data-k="after" src="assets/tasknest/auth-after.jpg" width="1200" height="499" loading="lazy" alt="TaskNest task list still shown after a hard refresh" data-cap='<b class="good">Fixed:</b> the session survives a hard refresh and new tabs.' hidden>
+            </a>
+          </div>
+          <p class="cap"></p>
+        </div>
+      </article>
+
+      <!-- Bug 3 -->
+      <article class="bug rv">
+        <div class="bug-text">
+          <span class="chip">03 · Deploy</span>
+          <h3>Worked in Lovable, broken in production</h3>
+          <dl>
+            <div><dt>Symptom</dt><dd>The live site said "TaskNest isn't connected yet", and new deploys were marked <b>Blocked</b> on Vercel.</dd></div>
+            <div><dt>Root causes</dt><dd>Three of them: Supabase env vars only existed in the Lovable sandbox; Supabase Auth still pointed at <code>localhost</code>; and Vercel blocked commits from an unlinked author email.</dd></div>
+            <div><dt>Fix</dt><dd>Shipped the browser-safe keys to production builds (never the secret key), set the auth Site URL and redirect list, and fixed the repo's git identity.</dd></div>
+            <div><dt>Verified</dt><dd class="win">Deploys go green, and the live site signs users in.</dd></div>
+          </dl>
+        </div>
+        <div class="shot">
+          <div class="tabs" role="tablist" aria-label="Deploy fix screenshots">
+            <button role="tab" data-k="before" aria-selected="true">Before</button>
+            <button role="tab" data-k="fix" aria-selected="false">Blocked</button>
+            <button role="tab" data-k="after" aria-selected="false">After</button>
+          </div>
+          <div class="frame">
+            <a href="assets/tasknest/deploy-env-before.jpg" target="_blank" rel="noopener">
+              <img data-k="before" src="assets/tasknest/deploy-env-before.jpg" width="1200" height="499" loading="lazy" alt="Live TaskNest site showing a not-connected warning" data-cap='<b class="bad">Broken:</b> the live site has no database connection.'>
+              <img data-k="fix" src="assets/tasknest/deploy-before.jpg" width="1200" height="499" loading="lazy" alt="Vercel deployments list with the latest deploy blocked" data-cap='<b class="bad">Broken:</b> Vercel blocks the deploy because of the commit author.' hidden>
+              <img data-k="after" src="assets/tasknest/deploy-after.jpg" width="1200" height="499" loading="lazy" alt="Vercel deployments list with the newest deploy Ready" data-cap='<b class="good">Fixed:</b> production deploy is Ready and the live app connects.' hidden>
+            </a>
+          </div>
+          <p class="cap"></p>
+        </div>
+      </article>
+    </div>
+
+    <div class="trail">
+      <div class="terminal rv" aria-label="Commit trail">
+        <div class="bar"><i></i><i></i><i></i><div class="url">git log --oneline</div></div>
+        <div class="term-body">
+          <div class="good">fix(deploy): author commits with the GitHub identity linked to Vercel</div>
+          <div class="good">fix(deploy): ship Supabase public env to production builds</div>
+          <div class="good">fix(auth): persist Supabase session so refresh keeps user signed in</div>
+          <div class="bad">break(auth): demo regression - session kept in memory only</div>
+          <div class="good">fix(supabase): add owner-only RLS policies for tasks</div>
+          <div class="c">Build TaskNest with email auth and protected tasks &nbsp;← Lovable</div>
+        </div>
+      </div>
+      <figure class="rv">
+        <a href="assets/tasknest/lovable-synced.jpg" target="_blank" rel="noopener"><img src="assets/tasknest/lovable-synced.jpg" width="1200" height="499" loading="lazy" alt="Lovable project history listing each fix commit"></a>
+        <figcaption>Every fix synced back into Lovable through GitHub, so the client can keep building in the tool they know.</figcaption>
+      </figure>
+    </div>
+    <p class="note rv">The auth bug was reintroduced on purpose to show a clean before and after. The database and deploy bugs all came up naturally on the way to production.</p>
+  </div>
+</section>
+
 <!-- PROCESS -->
 <section>
   <div class="wrap">
@@ -495,6 +669,21 @@ vbtn.addEventListener('click',()=>{if(vid.paused){userPaused=false;vid.play().ca
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){userPaused=true;setBtn()}
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!userPaused)vid.play().catch(()=>{})}else vid.pause()}),{threshold:.35}).observe(vid);
 setBtn();
+
+// before/after screenshot tabs
+document.querySelectorAll('.shot').forEach(shot=>{
+  const tabs=[...shot.querySelectorAll('.tabs button')],imgs=[...shot.querySelectorAll('.frame img')],link=shot.querySelector('.frame a'),cap=shot.querySelector('.cap');
+  function show(k){
+    tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.k===k));
+    imgs.forEach(i=>{const on=i.dataset.k===k;i.hidden=!on;if(on){cap.innerHTML=i.dataset.cap;link.href=i.getAttribute('src')}});
+  }
+  tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.k)));
+  shot.querySelector('.tabs').addEventListener('keydown',e=>{
+    const i=tabs.findIndex(t=>t.getAttribute('aria-selected')==='true');
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];show(n.dataset.k);n.focus()}
+  });
+  show('before');
+});
 
 // typed audit terminal
 const lines=[
