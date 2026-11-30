@@ -1,0 +1,9 @@
+{
+  "name": "hirushika-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist');fs.cpSync('index.html','dist/index.html');fs.cpSync('assets','dist/assets',{recursive:true})\"",
+    "deploy": "npm run build && cf deploy dist"
+  }
+}
