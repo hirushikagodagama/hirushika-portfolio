@@ -4,6 +4,9 @@
   "type": "module",
   "scripts": {
     "build": "node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist');fs.cpSync('index.html','dist/index.html');fs.cpSync('assets','dist/assets',{recursive:true})\"",
-    "deploy": "npm run build && cf deploy dist"
+    "check": "npm run build && cf deploy dist --dry-run"
+  },
+  "devDependencies": {
+    "cf": "1.0.0-beta.32"
   }
 }
