@@ -215,6 +215,8 @@ h1 .serif{color:var(--accent);letter-spacing:-.02em}
 .contact h2{margin:0 auto;max-width:16ch;font-size:clamp(40px,7vw,84px)}
 .contact .lede{margin:24px auto 40px}
 .contact .cta-row{justify-content:center}
+.contact-lines{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 28px;margin-top:36px}
+.contact-lines .mail{margin-top:0}
 .mail{display:inline-block;margin-top:36px;font-family:var(--mono);color:var(--muted);border-bottom:1px dashed var(--line-2);padding-bottom:2px;transition:.2s}
 .mail:hover{color:var(--accent);border-color:var(--accent)}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-size:14px}
@@ -635,10 +637,14 @@ footer a:hover{color:var(--text)}
     <div class="cta-row rv">
       <a href="mailto:uhhgodagama@gmail.com?subject=Project%20enquiry" class="btn btn-primary">Email me
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <a href="https://wa.me/94702158531" target="_blank" rel="noopener" class="btn btn-ghost">WhatsApp me</a>
       <a href="https://www.linkedin.com/in/hirushika-godagama-3951a4372/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
       <a href="https://github.com/hirushikagodagama" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
     </div>
-    <a class="mail rv" href="mailto:uhhgodagama@gmail.com">uhhgodagama@gmail.com</a>
+    <div class="contact-lines rv">
+      <a class="mail" href="mailto:uhhgodagama@gmail.com">uhhgodagama@gmail.com</a>
+      <a class="mail" href="https://wa.me/94702158531" target="_blank" rel="noopener" aria-label="WhatsApp +94 70 215 8531">+94 70 215 8531</a>
+    </div>
   </div>
 </section>
 </main>
